@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+h2 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.instruction {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.timer {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #d4edda;
+    border-radius: 10px;
+}
+
+.setup-form, .words-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"] {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+input[type="text"]:disabled {
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#setupStatus, #wordsStatus {
+    text-align: center;
+    margin-top: 15px;
+    color: #666;
+    font-weight: 500;
+}
+
+#countdownScreen .container {
+    text-align: center;
+}
+
+#countdownNum {
+    font-size: 8em;
+    color: #667eea;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.game-header {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#turnIndicator {
+    color: #667eea;
+    padding: 10px 20px;
+    background: #f0f0f0;
+    border-radius: 25px;
+    font-size: 0.9em;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+}
+
+.words-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.words-panel h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1em;
+    text-align: center;
+}
+
+.words-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.word-item {
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+    font-size: 1.1em;
+}
+
+.word-item.guessed {
+    background: #d4edda;
+    color: #155724;
+    font-weight: bold;
+}
+
+.word-item .checkmark {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.guess-panel {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* OPPONENT TYPING - POSISI ATAS */
+.opponent-typing {
+    min-height: 30px;
+    text-align: center;
+    color: #667eea;
+    font-style: italic;
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: 15px;
+    padding: 8px;
+    background: #e8eaf6;
+    border-radius: 8px;
+    display: none;
+}
+
+.guess-panel h3 {
+    color: #667eea;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.guess-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hint-section {
+    text-align: center;
+}
+
+.hint-label {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.hint-word {
+    background: #667eea;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.target-words {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.target-word {
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2em;
+    position: relative;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.target-word.active {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.target-word.guessed {
+    background: #d4edda;
+    color: #155724;
+    font-weight: bold;
+}
+
+/* GUESS INPUT GROUP - INPUT + BUTTON */
+.guess-input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.guess-input-group input {
+    flex: 1;
+    font-size: 1.1em;
+}
+
+.guess-input-group button {
+    padding: 15px 25px;
+    white-space: nowrap;
+    font-size: 1em;
+}
+
+#winnerScreen .container {
+    text-align: center;
+}
+
+#winnerText {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+@media (max-width: 1024px) {
+    .game-board {
+        grid-template-columns: 1fr;
+    }
+    
+    .words-panel {
+        order: 2;
+    }
+    
+    .guess-panel {
+        order: 1;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    #countdownNum {
+        font-size: 5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    .player-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .guess-input-group {
+        flex-direction: column;
+    }
+    
+    .guess-input-group button {
+        width: 100%;
+    }
+}

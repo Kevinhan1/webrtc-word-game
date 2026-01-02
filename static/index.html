@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Setup Screen -->
+        <div id="setupScreen" class="screen active">
+            <div class="container">
+                <h1>🎮 Word Guessing Game</h1>
+                <div class="setup-form">
+                    <input type="text" id="playerName" placeholder="Nama Anda (min 2 karakter)" maxlength="20">
+                    <input type="text" id="roomCode" placeholder="Kode Room (kosongkan untuk buat baru)" maxlength="10">
+                    <button id="joinBtn">Gabung / Buat Room</button>
+                </div>
+                <div id="setupStatus"></div>
+            </div>
+        </div>
+
+        <!-- Words Setup Screen -->
+        <div id="wordsScreen" class="screen">
+            <div class="container">
+                <h2>Masukkan 5 Kata Anda</h2>
+                <p class="instruction">Kata pertama akan diberikan ke lawan sebagai petunjuk. Masukkan 4 kata lainnya yang harus ditebak lawan.</p>
+                <div id="wordTimer" class="timer">Waktu tersisa: 100 detik</div>
+                <div class="words-form">
+                    <input type="text" id="word1" placeholder="Kata 1 (petunjuk untuk lawan)" maxlength="20">
+                    <input type="text" id="word2" placeholder="Kata 2" maxlength="20">
+                    <input type="text" id="word3" placeholder="Kata 3" maxlength="20">
+                    <input type="text" id="word4" placeholder="Kata 4" maxlength="20">
+                    <input type="text" id="word5" placeholder="Kata 5" maxlength="20">
+                    <button id="submitWordsBtn">Kirim Kata</button>
+                </div>
+                <div id="wordsStatus"></div>
+            </div>
+        </div>
+
+        <!-- Countdown Screen -->
+        <div id="countdownScreen" class="screen">
+            <div class="container">
+                <h1 id="countdownNum">3</h1>
+                <p>Game akan dimulai...</p>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="player-info">
+                        <span id="currentPlayer"></span>
+                        <span id="turnIndicator"></span>
+                    </div>
+                </div>
+
+                <div class="game-board">
+                    <!-- My Words Panel -->
+                    <div class="words-panel">
+                        <h3>Kata Saya (Lawan Tebak)</h3>
+                        <div id="myWords" class="words-list"></div>
+                    </div>
+
+                    <!-- Guess Panel -->
+                    <div class="guess-panel">
+                        <!-- Opponent Typing (PINDAH KE ATAS) -->
+                        <div id="opponentTyping" class="opponent-typing"></div>
+                        
+                        <h3 id="guessTitle">Tebak Kata Lawan</h3>
+                        <div class="guess-area">
+                            <div class="hint-section">
+                                <div class="hint-label">Petunjuk:</div>
+                                <div id="hintWord" class="hint-word"></div>
+                            </div>
+                            <div id="targetWords" class="target-words"></div>
+                            
+                            <!-- Input dan Tombol Tebak -->
+                            <div class="guess-input-group">
+                                <input type="text" id="guessInput" placeholder="Ketik tebakan Anda..." autocomplete="off" disabled>
+                                <button id="submitGuessBtn" disabled>Tebak!</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opponent Words Panel -->
+                    <div class="words-panel">
+                        <h3>Kata Lawan (Saya Tebak)</h3>
+                        <div id="opponentWords" class="words-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Winner Screen -->
+        <div id="winnerScreen" class="screen">
+            <div class="container">
+                <h1 id="winnerText">🎉 Selamat!</h1>
+                <button id="playAgainBtn">Main Lagi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
